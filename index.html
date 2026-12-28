@@ -104,10 +104,33 @@
       </div>
     </div>
 
-    <!-- Floating Control Dock -->
-    <nav class="control-dock" aria-label="Christmas experience controls">
-      <!-- Music Module -->
-      <div class="music-group" aria-label="Carol of the Bells music player">
+    <!-- Floating Control Dock (always expanded on desktop; collapsible on mobile) -->
+    <nav class="control-dock" id="control-dock" aria-label="Christmas experience controls">
+      <!-- Mobile-only compact header bar when collapsed/expanded -->
+      <div class="dock-mobile-bar">
+        <button
+          type="button"
+          class="dock-toggle-btn"
+          id="btn-dock-toggle"
+          aria-expanded="false"
+          aria-controls="dock-panel"
+          aria-label="Open controls panel"
+        >
+          <svg class="icon icon-sliders" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 7h10M18 7h2M4 17h4M12 17h8M4 12h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+            <circle cx="16" cy="7" r="2" fill="currentColor" />
+            <circle cx="10" cy="17" r="2" fill="currentColor" />
+          </svg>
+          <span class="dock-toggle-label">Controls</span>
+          <svg class="icon icon-chevron" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m6 14 6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="dock-panel" id="dock-panel">
+        <!-- Music Module -->
+        <div class="music-group" aria-label="Carol of the Bells music player">
         <button
           type="button"
           class="icon-btn play-btn"
@@ -239,6 +262,7 @@
             <path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
           </svg>
         </button>
+      </div>
       </div>
     </nav>
   </div>

@@ -26,6 +26,8 @@ class MagicalChristmasApp {
     this.giftCloseBtn = document.getElementById('gift-close-btn');
 
     this.experienceEl = document.getElementById('experience');
+    this.controlDock = document.getElementById('control-dock');
+    this.btnDockToggle = document.getElementById('btn-dock-toggle');
     this.musicGroupEl = document.querySelector('.music-group');
     this.btnPlay = document.getElementById('btn-play');
     this.btnMute = document.getElementById('btn-mute');
@@ -146,9 +148,26 @@ class MagicalChristmasApp {
     });
     this.btnFullscreen.addEventListener('click', () => this._toggleFullscreen());
 
+    // Mobile collapsible control dock toggle
+    this.btnDockToggle?.addEventListener('click', () => this._toggleDock());
+
     // Interactive gift modal controls
     this.giftCloseBtn.addEventListener('click', () => this._closeGift());
     this.giftBackdrop.addEventListener('click', () => this._closeGift());
+  }
+
+  _toggleDock(forceState) {
+    if (!this.controlDock || !this.btnDockToggle) return;
+    const next =
+      typeof forceState === 'boolean'
+        ? forceState
+        : !this.controlDock.classList.contains('is-expanded');
+    this.controlDock.classList.toggle('is-expanded', next);
+    this.btnDockToggle.setAttribute('aria-expanded', String(next));
+    this.btnDockToggle.setAttribute(
+      'aria-label',
+      next ? 'Close controls panel' : 'Open controls panel'
+    );
   }
 
   _handleResize() {
@@ -159,6 +178,10 @@ class MagicalChristmasApp {
 
     this.canvas.width = Math.round(this.width * this.dpr);
     this.canvas.height = Math.round(this.height * this.dpr);
+
+    if (this.width > 780 && this.controlDock?.classList.contains('is-expanded')) {
+      this._toggleDock(false);
+    }
 
     this.environment.resize(this.width, this.height, this.reducedMotion);
     this.tree.resize(this.width, this.height, this.dpr);
@@ -175,6 +198,11 @@ class MagicalChristmasApp {
     if (event.code === 'Escape' && this.activeGift) {
       event.preventDefault();
       this._closeGift();
+      return;
+    }
+    if (event.code === 'Escape' && this.controlDock?.classList.contains('is-expanded')) {
+      event.preventDefault();
+      this._toggleDock(false);
       return;
     }
     if (event.code !== 'Space') return;
@@ -212,6 +240,10 @@ class MagicalChristmasApp {
 
   _handlePointerDown(event) {
     const { x, y } = this._getCanvasCoords(event);
+    // Collapse mobile control drawer when interacting directly with the scene
+    if (this.width <= 780 && this.controlDock?.classList.contains('is-expanded')) {
+      this._toggleDock(false);
+    }
     const present = this.tree.getPresentAt(x, y);
 
     this._dismissHint();

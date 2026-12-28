@@ -269,15 +269,22 @@ export class ChristmasTree {
   resize(width, height, dpr = 1) {
     this.dpr = dpr;
     this.centerX = width * 0.5;
+    const isMobile = width <= 780;
 
     // Reserve clean editorial space for top headline and bottom dock
-    const topReserved = Math.min(155, Math.max(106, height * 0.175));
-    const bottomReserved = Math.min(150, Math.max(106, height * 0.165));
-    const availableH = Math.max(220, height - topReserved - bottomReserved);
+    // On mobile the dock collapses into a compact ~48px pill, keeping all presents visible and tappable
+    const topReserved = isMobile
+      ? Math.min(130, Math.max(92, height * 0.15))
+      : Math.min(155, Math.max(106, height * 0.175));
+    const bottomReserved = isMobile
+      ? Math.min(126, Math.max(94, height * 0.145))
+      : Math.min(150, Math.max(106, height * 0.165));
+    const availableH = Math.max(200, height - topReserved - bottomReserved);
 
-    this.treeHeight = Math.min(availableH * 0.91, width * 1.05, 580);
-    this.treeWidth = Math.min(this.treeHeight * 0.71, width * 0.76);
-    this.baseY = height - bottomReserved - Math.max(10, availableH * 0.045);
+    this.treeHeight = Math.min(availableH * 0.9, width * 1.05, 580);
+    // Slightly narrower max width on mobile so outermost presents never clip off narrow 320px viewports
+    this.treeWidth = Math.min(this.treeHeight * 0.71, width * (isMobile ? 0.68 : 0.76));
+    this.baseY = height - bottomReserved - Math.max(14, availableH * 0.06);
     this.topY = this.baseY - this.treeHeight;
     this.starY = this.topY - this.treeHeight * 0.015;
 
